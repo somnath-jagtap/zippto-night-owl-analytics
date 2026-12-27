@@ -1,4 +1,4 @@
-@"
+
 streamlit
 pandas
 plotly
@@ -7,4 +7,3 @@ numpy
 scipy
 matplotlib
 seaborn
-"@ | Set-Content requirements.txt
