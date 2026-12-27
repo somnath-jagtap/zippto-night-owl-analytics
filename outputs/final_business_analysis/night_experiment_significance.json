@@ -1,0 +1,14 @@
+{
+    "control_users": 20902,
+    "treatment_users": 21098,
+    "control_mean_night_orders": 0.6501291742416994,
+    "treatment_mean_night_orders": 0.74670584889563,
+    "absolute_difference": 0.0965766746539306,
+    "relative_lift_pct": 14.854997818945147,
+    "welch_t_statistic": 6.391413745619907,
+    "welch_degrees_of_freedom": 41543.08308187059,
+    "p_value": 1.6609750493178342e-10,
+    "ci_95_lower": 0.06696001601422703,
+    "ci_95_upper": 0.12619333329363416,
+    "significant_at_5_pct": true
+}

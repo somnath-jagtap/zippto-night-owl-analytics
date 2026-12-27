@@ -1,22 +1,37 @@
 
-# Python
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-
-# Virtual environment
-venv/
-.venv/
-
-# Data files - never upload raw or processed datasets
-data/raw/*
-data/processed/*
-
-# Environment and secrets
-.env
-.env.*
-
 # OS and editor files
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Local assistant configuration
+.agents/
+.claude/
+
+
+# Keep all source datasets private
+/data/
+
+# Exclude all generated outputs by default
+/outputs/*
+
+!/outputs/final_report/
+!/outputs/final_report/ZippTo_Night_Owl_Analytics_Final_Report.pdf
+
+# Allow final dashboard analysis folder
+!/outputs/final_business_analysis/
+ /outputs/final_business_analysis/*
+
+/outputs/final_business_analysis/night_experiment_customer_metrics.csv
+/outputs/final_business_analysis/refund_row_sample.csv
+
+/outputs/final_business_analysis/data_file_inventory.csv

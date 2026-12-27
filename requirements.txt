@@ -1,7 +1,10 @@
+@"
+streamlit
 pandas
+plotly
+reportlab
 numpy
+scipy
 matplotlib
 seaborn
-jupyter
-ipykernel
-sqlalchemy
+"@ | Set-Content requirements.txt

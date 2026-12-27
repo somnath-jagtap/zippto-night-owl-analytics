@@ -1,0 +1,13 @@
+question,business_question,answer,query
+1,How many cleaned delivered orders are there across all 16 weeks?,"316,981",COUNT(DISTINCT order_id) WHERE status = 'DELIVERED' AND is_test = FALSE
+2,"What is net GMV by city since launch, ranked?","Bengaluru: Rs. 32,123,771.74; Mumbai: Rs. 29,164,027.49; Gurugram: Rs. 17,017,372.66; Hyderabad: Rs. 16,815,852.52",GROUP BY city; SUM(delivered.gmv + linked_refund.gmv); ORDER BY net_gmv DESC
+3,What share of delivered orders since launch are night orders?,16.89%,100 * COUNT(Night delivered orders) / COUNT(All delivered orders since launch)
+4,What is AOV for night and day orders since launch?,Night: Rs. 475.08; Day: Rs. 575.30,AVG(gmv) GROUP BY period WHERE delivered and order timestamp >= launch
+5,What is on-time percentage for night and day orders?,Night: 80.31%; Day: 66.58%,"100 * SUM(delivered_minutes <= promised_minutes) / COUNT(delivered orders), GROUP BY period"
+6,What is contribution margin per order for night and day?,Night: Rs. -24.36; Day: Rs. 94.88,SUM(22%*(GMV + refunds - discount) + delivery_fee - rider_cost - packaging_cost - allocated_night_store_cost) / delivered_orders
+7,Which city has the most negative night contribution margin per order?,Hyderabad: Rs. -54.67 per night order,GROUP BY city; (SUM(night variable contribution) - enabled_store_count * calendar_nights * 2300) / night delivered orders; ORDER BY ASC
+8,What is the night repeat rate?,85.72%,100 * COUNT(customers with >= 2 distinct delivered night orders) / COUNT(customers with >= 1 delivered night order)
+9,What is refund rate for night and day?,Night: 2.72%; Day: 1.81%,"100 * SUM(ABS(linked refund GMV)) / SUM(delivered GMV), GROUP BY original order period"
+10,How many duplicate order rows were removed?,"3,702 (exact: 2,155; duplicate ID: 1,547)",cleaning_summary.json: exact_duplicate_rows_removed + duplicate_order_id_rows_removed
+11,How many raw rows have timestamps explicitly stamped in UTC?,"102,224","COUNT(raw created_at values ending in Z, +00:00, or +0000)"
+12,"How many night orders per assigned user in each experiment group, and what is the lift?",Free delivery: 0.7467; Control: 0.6501; Lift: 14.85%,Post-assignment delivered night orders / all assigned users in each group; lift = (treatment rate / control rate - 1) * 100
